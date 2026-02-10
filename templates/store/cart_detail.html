@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Your Cart - E-commerce Store{% endblock %}
+
+{% block content %}
+<h1>Your Cart</h1>
+
+{% if cart_items %}
+    <table class="cart-table">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Line total</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in cart_items %}
+                <tr>
+                    <td>{{ item.product.name }}</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>${{ item.line_total }}</td>
+                    <td>
+                        <a href="{% url 'cart_remove' item.product.pk %}" class="link-danger">Remove</a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <p class="cart-total"><strong>Total:</strong> ${{ total }}</p>
+
+    {% if user.is_authenticated %}
+        <a href="{% url 'checkout' %}" class="btn">Proceed to checkout</a>
+    {% else %}
+        <p>Please <a href="{% url 'login' %}">login</a> or <a href="{% url 'register' %}">register</a> to checkout.</p>
+    {% endif %}
+{% else %}
+    <p>Your cart is empty.</p>
+{% endif %}
+{% endblock %}
+

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Products - E-commerce Store{% endblock %}
+
+{% block content %}
+<h1>Products</h1>
+<div class="product-grid">
+    {% for product in products %}
+        <div class="product-card">
+            {% if product.image_url %}
+                <img src="{{ product.image_url }}" alt="{{ product.name }}">
+            {% endif %}
+            <h2>{{ product.name }}</h2>
+            <p class="price">${{ product.price }}</p>
+            <p class="description">{{ product.description|truncatewords:20 }}</p>
+            <a href="{% url 'product_detail' product.pk %}" class="btn">View details</a>
+            <a href="{% url 'cart_add' product.pk %}" class="btn secondary">Add to cart</a>
+        </div>
+    {% empty %}
+        <p>No products available yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}
+
